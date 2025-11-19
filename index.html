@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk 3D Car Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            const div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.top = '10px';
+            div.style.left = '10px';
+            div.style.background = 'rgba(255, 0, 0, 0.9)';
+            div.style.color = 'white';
+            div.style.padding = '15px';
+            div.style.zIndex = '10000';
+            div.style.borderRadius = '5px';
+            div.style.fontFamily = 'monospace';
+            div.style.maxWidth = '80%';
+            div.textContent = 'Error: ' + msg + ' (Check console for details)';
+            document.body.appendChild(div);
+        };
+    </script>
+    <!-- Import map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <main class="overlay">
+        <header>
+            <div class="logo">NEO<span class="highlight">DRIVE</span></div>
+            <nav>
+                <a href="#" class="active">Models</a>
+                <a href="#">Specs</a>
+                <a href="#">Gallery</a>
+                <a href="#">Pre-Order</a>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="subtitle">The Future is Now</h2>
+                <h1 class="title">VELOCITY <span class="glitch" data-text="X-900">X-900</span></h1>
+                <p class="description">Experience the ultimate fusion of speed and technology. The Velocity X-900 adapts to your every move.</p>
+                <div class="cta-group">
+                    <button class="btn primary" id="test-drive-btn">Test Drive</button>
+                    <button class="btn secondary" id="configure-btn">Configure</button>
+                </div>
+            </div>
+            
+            <!-- Car Selector UI -->
+            <div class="car-selector" id="car-selector">
+                <div class="selector-title">Select Model</div>
+                <div class="selector-options">
+                    <button class="selector-btn active" data-model="sport">Sport</button>
+                    <button class="selector-btn" data-model="suv">SUV</button>
+                    <button class="selector-btn" data-model="cyber">Cyber</button>
+                </div>
+            </div>
+
+            <!-- HUD Stats -->
+            <div class="hud-stats">
+                <div class="hud-item">
+                    <div class="hud-value" id="speed-val">0</div>
+                    <div class="hud-label">KM/H</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-value" id="rpm-val">0</div>
+                    <div class="hud-label">RPM x1000</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-value" id="gear-val">N</div>
+                    <div class="hud-label">GEAR</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
